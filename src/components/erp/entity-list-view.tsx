@@ -22,6 +22,7 @@ type EntityListViewProps = {
   entityLabel: string;
   columns: EntityColumn[];
   rows: EntityRow[];
+  canManage: boolean;
 };
 
 export function EntityListView({
@@ -30,6 +31,7 @@ export function EntityListView({
   entityLabel,
   columns,
   rows,
+  canManage,
 }: EntityListViewProps) {
   const gridColumns = `1.3fr repeat(${Math.max(columns.length - 1, 1)}, minmax(120px, 0.8fr))`;
 
@@ -56,13 +58,19 @@ export function EntityListView({
             <Download className="h-4 w-4" />
             Export
           </button>
-          <Link
-            href={`/workspace/${moduleSlug}/new/${entitySlug}`}
-            className="inline-flex items-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white"
-          >
-            <Plus className="h-4 w-4" />
-            New {entityLabel}
-          </Link>
+          {canManage ? (
+            <Link
+              href={`/workspace/${moduleSlug}/new/${entitySlug}`}
+              className="inline-flex items-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white"
+            >
+              <Plus className="h-4 w-4" />
+              New {entityLabel}
+            </Link>
+          ) : (
+            <div className="inline-flex items-center rounded-2xl bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">
+              Read-only access
+            </div>
+          )}
         </div>
       </div>
 

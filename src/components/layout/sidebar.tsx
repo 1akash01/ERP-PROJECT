@@ -1,23 +1,42 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { usePathname } from "next/navigation";
 
-import { companyProfile, modules } from "@/lib/erp-data";
+import { companyProfile } from "@/lib/erp-data";
+import { getAccessibleModules, getRoleDisplayName, type UserRole } from "@/lib/rbac";
 import { cn, toSlug } from "@/lib/utils";
 
-export function Sidebar() {
+type SidebarProps = {
+  role: UserRole;
+};
+
+const sidebarBackground = {
+  backgroundImage: "linear-gradient(180deg, rgba(255,255,255,0.86), rgba(248,250,252,0.92))",
+};
+
+export function Sidebar({ role }: SidebarProps) {
   const pathname = usePathname();
+  const accessibleModules = getAccessibleModules(role);
 
   return (
-    <aside className="hidden w-80 shrink-0 border-r border-white/60 bg-[linear-gradient(180deg,_rgba(255,255,255,0.86),_rgba(248,250,252,0.92))] p-6 backdrop-blur xl:block">
-      <div className="rounded-[2rem] bg-slate-950 p-6 text-white shadow-[0_28px_80px_rgba(15,23,42,0.32)]">
-        <p className="text-xs uppercase tracking-[0.26em] text-slate-400">ERP Replica</p>
-        <h2 className="mt-3 text-2xl font-semibold">{companyProfile.name}</h2>
-        <p className="mt-2 text-sm leading-6 text-slate-300">
-          Same workspace coverage with a more premium and scalable frontend system.
-        </p>
+    <aside className="hidden w-80 shrink-0 border-r border-white/60 p-6 backdrop-blur xl:block" style={sidebarBackground}>
+      <div className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-[0_8px_32px_rgba(15,23,42,0.10)]">
+        <div className="flex items-center gap-3">
+          <div className="flex h-14 w-[108px] shrink-0 items-center justify-center rounded-2xl border border-black/5 bg-[#050505] shadow-sm overflow-hidden">
+            <Image src="/srv-brand-dark.png" alt="SRV Electricals" width={90} height={34} className="h-auto w-[90px] object-contain" />
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-red-600">SRV Electricals</p>
+            <h2 className="text-base font-bold leading-tight text-slate-950">ERP Workspace</h2>
+            <p className="mt-0.5 text-xs text-slate-400">{getRoleDisplayName(role)}</p>
+            <Link href="/login" className="mt-1 inline-flex text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500 transition hover:text-slate-950">
+              Switch Role
+            </Link>
+          </div>
+        </div>
       </div>
 
       <div className="mt-6 rounded-[2rem] border border-white/60 bg-white/80 p-4 shadow-[0_16px_50px_rgba(15,23,42,0.08)]">
@@ -26,11 +45,11 @@ export function Sidebar() {
             <p className="text-xs uppercase tracking-[0.22em] text-slate-400">Workspaces</p>
             <h3 className="mt-1 text-lg font-semibold text-slate-950">Modules</h3>
           </div>
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">{modules.length}</span>
+          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">{accessibleModules.length}</span>
         </div>
 
         <nav className="space-y-2">
-          {modules.map((module) => {
+          {accessibleModules.map((module) => {
             const href = module.title === "Home" ? "/home" : `/workspace/${toSlug(module.title)}`;
             const active = pathname === href;
             const Icon = module.icon;
@@ -52,7 +71,7 @@ export function Sidebar() {
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold">{module.title}</span>
                   <span className={cn("block truncate text-xs", active ? "text-slate-300" : "text-slate-400")}>
-                    {module.module}
+                    {module.title === "Home" ? companyProfile.environment : module.module}
                   </span>
                 </span>
                 <ChevronRight className={cn("h-4 w-4 transition", active ? "opacity-100" : "opacity-0 group-hover:opacity-100")} />

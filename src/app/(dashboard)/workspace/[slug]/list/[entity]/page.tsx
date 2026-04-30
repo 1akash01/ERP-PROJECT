@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { EntityListView } from "@/components/erp/entity-list-view";
 import { Topbar } from "@/components/layout/topbar";
 import { getModuleBySlug, getModuleEntityDefinitions } from "@/lib/erp-data";
+import { canManageModule, getModulePermissionLevel } from "@/lib/rbac";
+import { requireModuleViewAccess } from "@/lib/session";
 
 export default async function EntityListPage({
   params,
@@ -16,6 +18,7 @@ export default async function EntityListPage({
     notFound();
   }
 
+  const role = await requireModuleViewAccess(slug);
   const moduleEntity = getModuleEntityDefinitions(workspace).find((item) => item.slug === entity);
 
   if (!moduleEntity) {
@@ -27,6 +30,8 @@ export default async function EntityListPage({
       <Topbar
         title={`${workspace.title} | ${moduleEntity.label}`}
         subtitle="List view generated from the workspace blueprint so every module can expose records, filters, actions, and drill-down flows."
+        role={role}
+        accessLevel={getModulePermissionLevel(role, slug)}
       />
       <EntityListView
         moduleSlug={slug}
@@ -34,6 +39,7 @@ export default async function EntityListPage({
         entityLabel={moduleEntity.label}
         columns={moduleEntity.columns}
         rows={moduleEntity.rows}
+        canManage={canManageModule(role, slug)}
       />
     </div>
   );

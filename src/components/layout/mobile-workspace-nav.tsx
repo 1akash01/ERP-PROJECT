@@ -3,16 +3,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { modules } from "@/lib/erp-data";
+import { getAccessibleModules, type UserRole } from "@/lib/rbac";
 import { cn, toSlug } from "@/lib/utils";
 
-export function MobileWorkspaceNav() {
+type MobileWorkspaceNavProps = {
+  role: UserRole;
+};
+
+export function MobileWorkspaceNav({ role }: MobileWorkspaceNavProps) {
   const pathname = usePathname();
+  const accessibleModules = getAccessibleModules(role);
 
   return (
     <div className="xl:hidden">
       <div className="mb-5 flex gap-3 overflow-x-auto pb-2">
-        {modules.map((module) => {
+        {accessibleModules.map((module) => {
           const href = module.title === "Home" ? "/home" : `/workspace/${toSlug(module.title)}`;
           const active = pathname === href;
 

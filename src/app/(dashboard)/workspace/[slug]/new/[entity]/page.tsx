@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { EntityFormView } from "@/components/erp/entity-form-view";
 import { Topbar } from "@/components/layout/topbar";
 import { getModuleBySlug, getModuleEntityDefinitions } from "@/lib/erp-data";
+import { requireModuleManageAccess } from "@/lib/session";
 
 export default async function EntityNewPage({
   params,
@@ -16,6 +17,7 @@ export default async function EntityNewPage({
     notFound();
   }
 
+  const role = await requireModuleManageAccess(slug);
   const moduleEntity = getModuleEntityDefinitions(workspace).find((item) => item.slug === entity);
 
   if (!moduleEntity) {
@@ -27,6 +29,7 @@ export default async function EntityNewPage({
       <Topbar
         title={`Create ${moduleEntity.label}`}
         subtitle="Reusable create workflow designed for future field-level ERP schema mapping and approval actions."
+        role={role}
       />
       <EntityFormView
         moduleSlug={slug}

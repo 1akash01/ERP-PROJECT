@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { RecordDetailView } from "@/components/erp/record-detail-view";
 import { Topbar } from "@/components/layout/topbar";
 import { getModuleBySlug, getModuleEntityDefinitions } from "@/lib/erp-data";
+import { canManageModule, getModulePermissionLevel } from "@/lib/rbac";
+import { requireModuleViewAccess } from "@/lib/session";
 
 export default async function RecordPage({
   params,
@@ -19,6 +21,7 @@ export default async function RecordPage({
     notFound();
   }
 
+  const role = await requireModuleViewAccess(slug);
   const moduleEntity = getModuleEntityDefinitions(workspace).find((item) => item.slug === entity);
 
   if (!moduleEntity) {
@@ -36,8 +39,10 @@ export default async function RecordPage({
       <Topbar
         title={`${moduleEntity.label} Detail`}
         subtitle="Detail page prepared for comments, workflow transitions, attachments, timeline history, and field-level ERP data."
+        role={role}
+        accessLevel={getModulePermissionLevel(role, slug)}
       />
-      <RecordDetailView moduleSlug={slug} entitySlug={entity} record={record} />
+      <RecordDetailView moduleSlug={slug} entitySlug={entity} record={record} canManage={canManageModule(role, slug)} />
     </div>
   );
 }

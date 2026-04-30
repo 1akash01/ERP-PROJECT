@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { ReportView } from "@/components/erp/report-view";
 import { Topbar } from "@/components/layout/topbar";
 import { getModuleBySlug, getModuleReports } from "@/lib/erp-data";
+import { getModulePermissionLevel } from "@/lib/rbac";
+import { requireModuleViewAccess } from "@/lib/session";
 
 export default async function ModuleReportPage({
   params,
@@ -16,6 +18,7 @@ export default async function ModuleReportPage({
     notFound();
   }
 
+  const role = await requireModuleViewAccess(slug);
   const reportDefinition = getModuleReports(workspace).find((item) => item.slug === report);
 
   if (!reportDefinition) {
@@ -27,6 +30,8 @@ export default async function ModuleReportPage({
       <Topbar
         title={`${workspace.title} Report`}
         subtitle="Report page built from the traced chart and number-card configuration of the source workspace."
+        role={role}
+        accessLevel={getModulePermissionLevel(role, slug)}
       />
       <ReportView moduleTitle={workspace.title} report={reportDefinition} />
     </div>

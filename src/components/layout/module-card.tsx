@@ -2,13 +2,15 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import type { ModuleDefinition } from "@/lib/erp-data";
+import { getPermissionBadge, type PermissionLevel } from "@/lib/rbac";
 import { toSlug } from "@/lib/utils";
 
 type ModuleCardProps = {
   module: ModuleDefinition;
+  permissionLevel: PermissionLevel;
 };
 
-export function ModuleCard({ module }: ModuleCardProps) {
+export function ModuleCard({ module, permissionLevel }: ModuleCardProps) {
   const Icon = module.icon;
   const href = module.title === "Home" ? "/home" : `/workspace/${toSlug(module.title)}`;
 
@@ -29,7 +31,12 @@ export function ModuleCard({ module }: ModuleCardProps) {
       </div>
 
       <div className="mt-4">
-        <p className="text-sm font-semibold text-slate-950">{module.module}</p>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm font-semibold text-slate-950">{module.module}</p>
+          <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+            {getPermissionBadge(permissionLevel)}
+          </span>
+        </div>
         <p className="mt-2 text-sm leading-6 text-slate-500">{module.description}</p>
       </div>
     </Link>

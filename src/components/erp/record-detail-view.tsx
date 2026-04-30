@@ -4,6 +4,7 @@ import { ArrowLeft, Clock3, FilePenLine, MessageSquareText } from "lucide-react"
 type RecordDetailViewProps = {
   moduleSlug: string;
   entitySlug: string;
+  canManage: boolean;
   record: {
     id: string;
     title: string;
@@ -18,7 +19,7 @@ type RecordDetailViewProps = {
   };
 };
 
-export function RecordDetailView({ moduleSlug, entitySlug, record }: RecordDetailViewProps) {
+export function RecordDetailView({ moduleSlug, entitySlug, canManage, record }: RecordDetailViewProps) {
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 rounded-[1.8rem] border border-white/70 bg-white/85 p-5 shadow-[0_16px_50px_rgba(15,23,42,0.08)] lg:flex-row lg:items-center lg:justify-between">
@@ -35,10 +36,16 @@ export function RecordDetailView({ moduleSlug, entitySlug, record }: RecordDetai
             <ArrowLeft className="h-4 w-4" />
             Back to List
           </Link>
-          <button type="button" className="inline-flex items-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white">
-            <FilePenLine className="h-4 w-4" />
-            Edit Record
-          </button>
+          {canManage ? (
+            <button type="button" className="inline-flex items-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white">
+              <FilePenLine className="h-4 w-4" />
+              Edit Record
+            </button>
+          ) : (
+            <div className="inline-flex items-center rounded-2xl bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">
+              Read-only access
+            </div>
+          )}
         </div>
       </div>
 

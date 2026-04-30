@@ -5,13 +5,15 @@ import { EntityGrid } from "@/components/erp/entity-grid";
 import { ReportGrid } from "@/components/erp/report-grid";
 import { Topbar } from "@/components/layout/topbar";
 import { getModuleEntities, getModuleReports, moduleMap } from "@/lib/erp-data";
+import { getModulePermissionLevel, getPermissionBadge, getRoleDisplayName, type UserRole } from "@/lib/rbac";
 import { cn } from "@/lib/utils";
 
 type WorkspaceDetailProps = {
   slug: string;
+  role: UserRole;
 };
 
-export function WorkspaceDetail({ slug }: WorkspaceDetailProps) {
+export function WorkspaceDetail({ slug, role }: WorkspaceDetailProps) {
   const workspace = moduleMap.get(slug);
 
   if (!workspace) {
@@ -21,10 +23,17 @@ export function WorkspaceDetail({ slug }: WorkspaceDetailProps) {
   const Icon = workspace.icon;
   const entities = getModuleEntities(workspace);
   const reports = getModuleReports(workspace);
+  const permissionLevel = getModulePermissionLevel(role, slug);
 
   return (
     <div className="space-y-6">
-      <Topbar title={workspace.title} subtitle={workspace.description} />
+      <Topbar title={workspace.title} subtitle={workspace.description} role={role} accessLevel={permissionLevel} />
+
+      {permissionLevel === "read" ? (
+        <section className="rounded-[1.8rem] border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-7 text-amber-900 shadow-[0_12px_40px_rgba(245,158,11,0.08)]">
+          {getRoleDisplayName(role)} can review this workspace, but only Super Admin can make configuration changes here.
+        </section>
+      ) : null}
 
       {workspace.notice ? (
         <section className="rounded-[1.8rem] border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-7 text-amber-900 shadow-[0_12px_40px_rgba(245,158,11,0.08)]">
@@ -45,7 +54,7 @@ export function WorkspaceDetail({ slug }: WorkspaceDetailProps) {
               </div>
             </div>
             <div className="rounded-full bg-white/16 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-white/90">
-              Module Active
+              {getPermissionBadge(permissionLevel)}
             </div>
           </div>
 
@@ -83,7 +92,13 @@ export function WorkspaceDetail({ slug }: WorkspaceDetailProps) {
                 <button
                   key={action}
                   type="button"
-                  className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
+                  disabled={permissionLevel === "read"}
+                  className={cn(
+                    "flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left text-sm font-medium transition",
+                    permissionLevel === "read"
+                      ? "cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-950",
+                  )}
                 >
                   {action}
                   <ArrowRight className="h-4 w-4 text-slate-400" />

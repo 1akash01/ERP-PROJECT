@@ -2,26 +2,44 @@ import { ArrowRight, CircleDot, Star } from "lucide-react";
 
 import { ModuleCard } from "@/components/layout/module-card";
 import { Topbar } from "@/components/layout/topbar";
-import { activityFeed, modules, quickLinks } from "@/lib/erp-data";
+import { modules } from "@/lib/erp-data";
+import { getAccessibleModules, getActivityFeedForRole, getDeniedModuleLabel, getModulePermissionLevel, getQuickLinksForRole, getRoleDefinition, type UserRole } from "@/lib/rbac";
+import { toSlug } from "@/lib/utils";
 
-export function DashboardHome() {
-  const featuredModules = modules.filter((item) => item.title !== "Welcome Workspace");
+type DashboardHomeProps = {
+  role: UserRole;
+  deniedModuleSlug?: string;
+};
+
+export function DashboardHome({ role, deniedModuleSlug }: DashboardHomeProps) {
+  const roleDefinition = getRoleDefinition(role);
+  const quickLinks = getQuickLinksForRole(role);
+  const activityFeed = getActivityFeedForRole(role);
+  const featuredModules = getAccessibleModules(role).filter((item) => item.title !== "Welcome Workspace");
+  const deniedModuleLabel = deniedModuleSlug ? getDeniedModuleLabel(deniedModuleSlug) : null;
 
   return (
     <div className="space-y-6">
-      <Topbar
-        title="ERP Workspace Home"
-        subtitle="Frontend shell prepared to mirror the target ERP experience with richer aesthetics, reusable patterns, and scalable route structure."
-      />
+      <Topbar title="ERP Workspace Home" subtitle={roleDefinition.homeSummary} role={role} />
+
+      {deniedModuleLabel ? (
+        <section className="rounded-[1.8rem] border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-7 text-amber-900 shadow-[0_12px_40px_rgba(245,158,11,0.08)]">
+          Your current {roleDefinition.label} role does not have access to {deniedModuleLabel}. Available modules on this login are shown below.
+        </section>
+      ) : null}
 
       <section className="grid gap-6 xl:grid-cols-[1.3fr_0.7fr]">
         <div className="rounded-[2rem] border border-white/70 bg-slate-950 p-6 text-white shadow-[0_28px_90px_rgba(15,23,42,0.26)]">
           <p className="text-xs uppercase tracking-[0.28em] text-slate-400">Control Center</p>
           <h2 className="mt-4 max-w-2xl text-4xl font-semibold leading-tight">
-            Same module coverage, cleaner hierarchy, and a more premium operator interface.
+            Role-based workspace access with cleaner hierarchy and operational control.
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300">
-            This frontend keeps ERP-like navigation intact while improving readability, spacing, cards, gradients, and visual grouping for future API and workflow expansion.
+            {role === "super_admin"
+              ? "You currently have full coverage across business workflows, master settings, users, and configuration-heavy modules."
+              : role === "admin"
+                ? "You can run daily ERP operations across business modules while system-level workspaces stay protected in read-only mode."
+                : "You are focused on stock, item, quality, subcontracting, and production execution with all unrelated modules kept out of the workflow."}
           </p>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -78,7 +96,11 @@ export function DashboardHome() {
 
         <div className="grid gap-5 lg:grid-cols-2 2xl:grid-cols-3">
           {featuredModules.map((module) => (
-            <ModuleCard key={module.title} module={module} />
+            <ModuleCard
+              key={module.title}
+              module={module}
+              permissionLevel={getModulePermissionLevel(role, toSlug(module.title))}
+            />
           ))}
         </div>
       </section>

@@ -55,7 +55,7 @@ export function EntityFormView({
                 ) : field.type === "select" ? (
                   <select className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-950 outline-none">
                     <option>{field.placeholder}</option>
-                    <option>Prince</option>
+                    <option>SRV Admin</option>
                     <option>Ops Team</option>
                     <option>Finance Team</option>
                   </select>

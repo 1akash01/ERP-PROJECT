@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ERP Frontend Replica",
-  description: "A scalable Next.js ERP frontend inspired by the target Frappe ERP workspace.",
+  title: "SRV Electricals ERP",
+  description: "SRV Electricals - ERP workspace powered by Next.js.",
+  icons: {
+    icon: "/srv-favicon.png",
+    shortcut: "/srv-favicon.png",
+    apple: "/srv-favicon.png",
+  },
 };
 
 export default function RootLayout({

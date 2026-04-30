@@ -1,10 +1,12 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
-import { useMemo, useState } from "react";
+import Image from "next/image";
+import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import { useActionState, useMemo, useState } from "react";
 
+import { createRoleSession, type LoginActionState } from "@/app/login/actions";
 import { companyProfile, modules } from "@/lib/erp-data";
+import { getRoleCredentials, getRoleDefinition, roleDefinitions, type UserRole } from "@/lib/rbac";
 import { cn } from "@/lib/utils";
 
 type AuthView = "login" | "forgot" | "email-link" | "signup";
@@ -12,12 +14,23 @@ type AuthView = "login" | "forgot" | "email-link" | "signup";
 const previewStats = [
   { label: "ERP Modules", value: String(modules.length).padStart(2, "0") },
   { label: "Core Flows", value: "120+" },
-  { label: "Active Roles", value: "17" },
+  { label: "Active Roles", value: "03" },
 ];
+
+const loginBackground = {
+  backgroundImage:
+    "radial-gradient(circle at top left, rgba(239,68,68,0.18), transparent 24%), radial-gradient(circle at top right, rgba(248,113,113,0.16), transparent 22%), linear-gradient(180deg, #050505 0%, #121212 22%, #f6f7fb 22%, #eef2ff 100%)",
+};
+
+const glassOverlay = {
+  backgroundImage: "linear-gradient(135deg, rgba(255,255,255,0.78), rgba(255,255,255,0.28))",
+};
 
 export function LoginShell() {
   const [view, setView] = useState<AuthView>("login");
   const [showPassword, setShowPassword] = useState(false);
+  const [selectedRole, setSelectedRole] = useState<UserRole>("super_admin");
+  const [state, formAction] = useActionState<LoginActionState, FormData>(createRoleSession, { error: "" });
 
   const heading = useMemo(() => {
     if (view === "forgot") return "Forgot Password";
@@ -26,27 +39,26 @@ export function LoginShell() {
     return "Login to Frappe";
   }, [view]);
 
+  const activeRole = getRoleDefinition(selectedRole);
+  const activeCredentials = getRoleCredentials(selectedRole);
+
   return (
-    <div className="grid min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(244,114,182,0.18),_transparent_26%),radial-gradient(circle_at_top_right,_rgba(56,189,248,0.18),_transparent_24%),linear-gradient(180deg,_#fffaf5_0%,_#f6f7fb_45%,_#eef2ff_100%)] lg:grid-cols-[1.08fr_0.92fr]">
+    <div className="grid min-h-screen lg:grid-cols-[1.08fr_0.92fr]" style={loginBackground}>
       <section className="relative hidden overflow-hidden px-12 py-14 lg:flex lg:flex-col">
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.78),rgba(255,255,255,0.28))]" />
-        <div className="relative z-10 flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-950 text-white shadow-[0_20px_50px_rgba(15,23,42,0.24)]">
-            <ShieldCheck className="h-6 w-6" />
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-500">ERP Frontend Replica</p>
-            <h1 className="text-2xl font-semibold text-slate-950">{companyProfile.name}</h1>
+        <div className="absolute inset-0" style={glassOverlay} />
+        <div className="relative z-10 flex items-center gap-4">
+          <div className="flex h-20 w-[250px] items-center justify-center rounded-[1.75rem] border border-white/10 bg-[#050505] px-4 py-3 shadow-[0_22px_60px_rgba(0,0,0,0.28)] overflow-hidden">
+            <Image src="/srv-brand-dark.png" alt="SRV Electricals" width={210} height={70} className="h-auto w-[210px] object-contain" priority />
           </div>
         </div>
 
         <div className="relative z-10 mt-14 max-w-xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-orange-500">Rich UI, same structure</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-red-500">SRV Electricals ERP</p>
           <h2 className="mt-4 text-6xl font-semibold leading-[1.02] text-slate-950">
-            ERP workspace experience with a stronger visual system.
+            Role-based access with SRV branding that matches the business identity.
           </h2>
           <p className="mt-6 max-w-lg text-lg leading-8 text-slate-600">
-            Frontend prepared in Next.js and TypeScript with all key ERP modules represented in a scalable shell, keeping the original flow while elevating the look and feel.
+            The workflow stays exactly the same, while the access shell, role control, and entry experience feel closer to your live SRV website direction.
           </p>
         </div>
 
@@ -59,20 +71,25 @@ export function LoginShell() {
           ))}
         </div>
 
-        <div className="relative z-10 mt-auto rounded-[2rem] border border-white/70 bg-slate-950 p-7 text-white shadow-[0_24px_80px_rgba(15,23,42,0.28)]">
+        <div className="relative z-10 mt-auto rounded-[2rem] border border-white/70 bg-white/90 p-7 shadow-[0_24px_80px_rgba(15,23,42,0.12)]">
           <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-[0.25em] text-slate-400">Available modules</p>
-              <h3 className="mt-2 text-xl font-semibold">Operations snapshot</h3>
+            <div className="flex items-center gap-4">
+              <div className="flex h-14 w-[128px] shrink-0 items-center justify-center rounded-xl border border-black/5 bg-[#050505] px-2 py-1.5 shadow-sm overflow-hidden">
+                <Image src="/srv-brand-dark.png" alt="SRV Electricals" width={112} height={38} className="h-auto w-[112px] object-contain" />
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-[0.25em] text-slate-400">Available modules</p>
+                <h3 className="mt-1 text-xl font-semibold text-slate-950">Operations snapshot</h3>
+              </div>
             </div>
-            <div className="rounded-full bg-white/10 px-4 py-2 text-xs font-medium text-slate-200">
+            <div className="rounded-full bg-slate-100 px-4 py-2 text-xs font-medium text-slate-600">
               {companyProfile.environment}
             </div>
           </div>
           <div className="mt-6 grid grid-cols-2 gap-3">
             {modules.slice(0, 8).map((module) => (
-              <div key={module.title} className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
-                <p className="text-sm font-medium">{module.title}</p>
+              <div key={module.title} className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+                <p className="text-sm font-medium text-slate-900">{module.title}</p>
                 <p className="mt-1 text-xs text-slate-400">{module.summary}</p>
               </div>
             ))}
@@ -81,17 +98,29 @@ export function LoginShell() {
       </section>
 
       <section className="flex items-center justify-center px-6 py-10 sm:px-10">
-        <div className="w-full max-w-lg rounded-[2rem] border border-white/70 bg-white/75 p-6 shadow-[0_32px_80px_rgba(148,163,184,0.22)] backdrop-blur sm:p-8">
+        <div className="w-full max-w-lg rounded-[2rem] border border-white/70 bg-white/78 p-6 shadow-[0_32px_80px_rgba(15,23,42,0.18)] backdrop-blur sm:p-8">
+          <div className="mb-6 rounded-[1.7rem] bg-[#050505] p-4 shadow-[0_20px_60px_rgba(0,0,0,0.28)]">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-white/50">Always Improving</p>
+                <p className="mt-1 text-sm text-white/72">Secure role entry for SRV ERP workspace</p>
+              </div>
+              <div className="flex h-16 w-[170px] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] px-3">
+                <Image src="/srv-brand-dark.png" alt="SRV Electricals" width={150} height={52} className="h-auto w-[150px] object-contain" />
+              </div>
+            </div>
+          </div>
+
           <div className="mb-8 flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-500">Secure Access</p>
               <h2 className="mt-3 text-3xl font-semibold text-slate-950">{heading}</h2>
               <p className="mt-2 text-sm leading-6 text-slate-500">
-                Matching the ERP entry flow with richer visual styling and future-ready structure.
+                Select a role, use the mapped test login, and continue into the same protected ERP flow.
               </p>
             </div>
-            <div className="rounded-2xl bg-slate-950 px-3 py-2 text-xs font-semibold text-white">
-              {companyProfile.role}
+            <div className="rounded-2xl bg-slate-950 px-3 py-2 text-xs font-semibold text-white shadow-sm">
+              {activeRole.label}
             </div>
           </div>
 
@@ -133,16 +162,66 @@ export function LoginShell() {
               </button>
             </div>
           ) : (
-            <form className="space-y-5">
+            <form key={selectedRole} action={formAction} className="space-y-5">
+              <input type="hidden" name="role" value={selectedRole} />
+
+              <div>
+                <span className="mb-2 block text-sm font-medium text-slate-700">Login Role</span>
+                <div className="grid gap-3">
+                  {roleDefinitions.map((role) => {
+                    const selected = selectedRole === role.id;
+
+                    return (
+                      <button
+                        key={role.id}
+                        type="button"
+                        onClick={() => setSelectedRole(role.id)}
+                        className={cn(
+                          "rounded-[1.35rem] border px-4 py-4 text-left transition",
+                          selected
+                            ? "border-slate-950 bg-slate-950 text-white shadow-[0_18px_40px_rgba(15,23,42,0.18)]"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:shadow-sm",
+                        )}
+                      >
+                        <div className="flex items-center justify-between gap-3">
+                          <p className="text-sm font-semibold">{role.label}</p>
+                          <span
+                            className={cn(
+                              "rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em]",
+                              selected ? "bg-white/12 text-white" : "bg-slate-100 text-slate-500",
+                            )}
+                          >
+                            {role.id.replace("_", " ")}
+                          </span>
+                        </div>
+                        <p className={cn("mt-2 text-sm leading-6", selected ? "text-slate-200" : "text-slate-500")}>{role.description}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50 px-4 py-4 text-sm text-slate-600">
+                <div className="flex items-center justify-between gap-4">
+                  <p className="font-semibold text-slate-900">Test credentials</p>
+                  <span className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-red-600 shadow-sm">
+                    {activeRole.label}
+                  </span>
+                </div>
+                <p className="mt-3">Username: {activeCredentials.email}</p>
+                <p>Password: {activeCredentials.password}</p>
+              </div>
+
               <label className="block">
                 <span className="mb-2 block text-sm font-medium text-slate-700">Email</span>
                 <span className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
                   <Mail className="h-4 w-4 text-slate-400" />
                   <input
+                    name="email"
                     className="w-full bg-transparent text-sm text-slate-950 outline-none placeholder:text-slate-400"
-                    placeholder={view === "login" ? "jane@example.com" : "Email Address"}
+                    placeholder={view === "login" ? "access@srvelectricals.com" : "Email Address"}
                     type="email"
-                    defaultValue="princebansalmansa@gmail.com"
+                    defaultValue={activeCredentials.email}
                   />
                 </span>
               </label>
@@ -153,10 +232,11 @@ export function LoginShell() {
                   <span className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
                     <LockKeyhole className="h-4 w-4 text-slate-400" />
                     <input
+                      name="password"
                       className="w-full bg-transparent text-sm text-slate-950 outline-none placeholder:text-slate-400"
-                      placeholder="••••••"
+                      placeholder="Enter password"
                       type={showPassword ? "text" : "password"}
-                      defaultValue="Princebansalmansa1@"
+                      defaultValue={activeCredentials.password}
                     />
                     <button
                       type="button"
@@ -180,13 +260,23 @@ export function LoginShell() {
                 </div>
               )}
 
-              <Link
-                href="/home"
+              {state.error ? (
+                <div className="rounded-[1.4rem] border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                  {state.error}
+                </div>
+              ) : null}
+
+              <button
+                type="submit"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-slate-800"
               >
-                {view === "forgot" ? "Reset Password" : view === "email-link" ? "Send login link" : "Login"}
+                {view === "forgot"
+                  ? "Reset Password"
+                  : view === "email-link"
+                    ? "Send login link"
+                    : `Login as ${activeRole.label}`}
                 <ArrowRight className="h-4 w-4" />
-              </Link>
+              </button>
             </form>
           )}
         </div>
