@@ -23,6 +23,13 @@ type RoleCredential = {
   password: string;
 };
 
+export type QuickLinkItem = {
+  label: string;
+  moduleSlug: string;
+  href: string;
+  description: string;
+};
+
 export const roleDefinitions: RoleDefinition[] = [
   {
     id: "super_admin",
@@ -90,13 +97,43 @@ const supervisorModules = new Set([
   "subcontracting",
 ]);
 
-const quickLinkConfigs = [
-  { label: "Create Sales Invoice", moduleSlug: "invoicing" },
-  { label: "Generate Purchase Order", moduleSlug: "buying" },
-  { label: "Review Stock Ledger", moduleSlug: "stock" },
-  { label: "Run Financial Report", moduleSlug: "financial-reports" },
-  { label: "Manage Users", moduleSlug: "users" },
-  { label: "Open Quality Review", moduleSlug: "quality" },
+const quickLinkConfigs: QuickLinkItem[] = [
+  {
+    label: "Create Sales Invoice",
+    moduleSlug: "invoicing",
+    href: "/workspace/invoicing/new/sales-invoice",
+    description: "Open the billing form with posting and due-date controls.",
+  },
+  {
+    label: "Generate Purchase Order",
+    moduleSlug: "buying",
+    href: "/workspace/buying/new/purchase-orders",
+    description: "Start a new supplier order with warehouse and terms fields.",
+  },
+  {
+    label: "Review Stock Ledger",
+    moduleSlug: "stock",
+    href: "/workspace/stock/list/items-catalogue",
+    description: "Jump into inventory records, search, and movement-ready items.",
+  },
+  {
+    label: "Run Financial Report",
+    moduleSlug: "financial-reports",
+    href: "/workspace/financial-reports/report/profit-and-loss",
+    description: "Open the finance analytics surface and export-ready summary.",
+  },
+  {
+    label: "Manage Users",
+    moduleSlug: "users",
+    href: "/workspace/users",
+    description: "Review user access, login activity, and pending approvals.",
+  },
+  {
+    label: "Open Quality Review",
+    moduleSlug: "quality",
+    href: "/workspace/quality/list/review-and-action",
+    description: "Trace inspection follow-ups, reviews, and corrective actions.",
+  },
 ];
 
 const activityConfigs = [
@@ -167,7 +204,7 @@ export function getAccessibleModules(role: UserRole) {
 }
 
 export function getQuickLinksForRole(role: UserRole) {
-  return quickLinkConfigs.filter((link) => canAccessModule(role, link.moduleSlug)).map((link) => link.label);
+  return quickLinkConfigs.filter((link) => canAccessModule(role, link.moduleSlug));
 }
 
 export function getActivityFeedForRole(role: UserRole) {

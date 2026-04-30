@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { BarChart3, Download, RefreshCw } from "lucide-react";
 
 import type { ModuleReport } from "@/lib/erp-data";
@@ -8,7 +11,9 @@ type ReportViewProps = {
 };
 
 export function ReportView({ moduleTitle, report }: ReportViewProps) {
-  const chartBars = [52, 78, 44, 86, 61, 74, 92];
+  const [showExport, setShowExport] = useState(false);
+  const [range, setRange] = useState("Last 30 Days");
+  const chartBars = range === "Quarterly" ? [68, 84, 72, 91, 79, 88, 96] : [52, 78, 44, 86, 61, 74, 92];
 
   return (
     <div className="space-y-6">
@@ -19,16 +24,36 @@ export function ReportView({ moduleTitle, report }: ReportViewProps) {
           <p className="mt-2 text-sm leading-6 text-slate-500">{moduleTitle} report sourced from traced workspace analytics configuration.</p>
         </div>
         <div className="flex gap-3">
-          <button type="button" className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-600">
+          <button
+            type="button"
+            onClick={() => setRange((value) => (value === "Last 30 Days" ? "Quarterly" : "Last 30 Days"))}
+            className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-600 transition hover:border-sky-200 hover:text-slate-950"
+          >
             <RefreshCw className="h-4 w-4" />
-            Refresh
+            {range}
           </button>
-          <button type="button" className="inline-flex items-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white">
+          <button
+            type="button"
+            onClick={() => setShowExport((value) => !value)}
+            className="inline-flex items-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#0f172a,#0369a1)] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_rgba(3,105,161,0.22)]"
+          >
             <Download className="h-4 w-4" />
-            Export
+            {showExport ? "Hide Export" : "Export"}
           </button>
         </div>
       </div>
+
+      {showExport ? (
+        <div className="rounded-[1.8rem] border border-emerald-100 bg-emerald-50/80 p-5 shadow-[0_16px_50px_rgba(16,185,129,0.08)]">
+          <div className="grid gap-3 md:grid-cols-3">
+            {["Chart Snapshot PDF", "Executive XLS Summary", "Audit Trail CSV"].map((item) => (
+              <div key={item} className="rounded-2xl bg-white px-4 py-4 text-sm font-semibold text-slate-900 shadow-sm">
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       <div className="grid gap-6 xl:grid-cols-[1fr_0.4fr]">
         <div className="rounded-[1.8rem] border border-white/70 bg-white/85 p-6 shadow-[0_16px_50px_rgba(15,23,42,0.08)]">
@@ -55,6 +80,19 @@ export function ReportView({ moduleTitle, report }: ReportViewProps) {
               </div>
             ))}
           </div>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {[
+              { label: "Report range", value: range },
+              { label: "Publishing state", value: report.status },
+              { label: "Module", value: moduleTitle },
+            ].map((item) => (
+              <div key={item.label} className="rounded-2xl bg-slate-50 px-4 py-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">{item.label}</p>
+                <p className="mt-2 text-sm font-semibold text-slate-950">{item.value}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="space-y-6">
@@ -66,7 +104,7 @@ export function ReportView({ moduleTitle, report }: ReportViewProps) {
               <p className="rounded-2xl bg-slate-50 px-4 py-3">Chart source: {report.source}</p>
             </div>
           </div>
-          <div className="rounded-[1.8rem] border border-white/70 bg-slate-950 p-5 text-white shadow-[0_20px_60px_rgba(15,23,42,0.24)]">
+          <div className="rounded-[1.8rem] border border-white/70 bg-[linear-gradient(135deg,#0f172a,#1e3a8a)] p-5 text-white shadow-[0_20px_60px_rgba(15,23,42,0.24)]">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">Insights</p>
             <div className="mt-4 space-y-3 text-sm leading-7 text-slate-300">
               <p>Trend direction remains positive in the latest period.</p>

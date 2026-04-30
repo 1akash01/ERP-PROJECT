@@ -26,8 +26,10 @@ export function MobileWorkspaceNav({ role }: MobileWorkspaceNavProps) {
               key={module.title}
               href={href}
               className={cn(
-                "whitespace-nowrap rounded-2xl px-4 py-3 text-sm font-semibold transition",
-                active ? "bg-slate-950 text-white" : "bg-white/80 text-slate-600 shadow-sm",
+                "whitespace-nowrap rounded-2xl border px-4 py-3 text-sm font-semibold transition",
+                active
+                  ? "border-sky-200 bg-[linear-gradient(135deg,rgba(255,255,255,0.96),rgba(224,242,254,0.98))] text-slate-950 shadow-[0_14px_30px_rgba(14,165,233,0.12)]"
+                  : "border-white/70 bg-white/85 text-slate-600 shadow-sm hover:border-slate-200 hover:text-slate-950",
               )}
             >
               {module.title}

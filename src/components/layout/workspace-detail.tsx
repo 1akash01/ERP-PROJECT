@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, Dot, FileText, Layers3, TrendingUp } from "lucide-react";
 import { notFound } from "next/navigation";
 
@@ -24,6 +25,32 @@ export function WorkspaceDetail({ slug, role }: WorkspaceDetailProps) {
   const entities = getModuleEntities(workspace);
   const reports = getModuleReports(workspace);
   const permissionLevel = getModulePermissionLevel(role, slug);
+  const actionTargets = [
+    entities[0]
+      ? {
+          label: workspace.actions[0] ?? `Create ${entities[0].label}`,
+          href: permissionLevel === "full" ? `/workspace/${slug}/new/${entities[0].slug}` : `/workspace/${slug}/list/${entities[0].slug}`,
+        }
+      : null,
+    entities[1]
+      ? {
+          label: workspace.actions[1] ?? `Open ${entities[1].label}`,
+          href: `/workspace/${slug}/list/${entities[1].slug}`,
+        }
+      : null,
+    reports[0]
+      ? {
+          label: workspace.actions[2] ?? `View ${reports[0].title}`,
+          href: `/workspace/${slug}/report/${reports[0].slug}`,
+        }
+      : null,
+    entities[2]
+      ? {
+          label: workspace.actions[3] ?? `Manage ${entities[2].label}`,
+          href: `/workspace/${slug}/list/${entities[2].slug}`,
+        }
+      : null,
+  ].filter((item): item is { label: string; href: string } => Boolean(item));
 
   return (
     <div className="space-y-6">
@@ -88,21 +115,20 @@ export function WorkspaceDetail({ slug, role }: WorkspaceDetailProps) {
           <div className="mt-8">
             <h4 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">Suggested Actions</h4>
             <div className="mt-4 space-y-3">
-              {workspace.actions.map((action) => (
-                <button
-                  key={action}
-                  type="button"
-                  disabled={permissionLevel === "read"}
+              {actionTargets.map((action) => (
+                <Link
+                  key={action.label}
+                  href={action.href}
                   className={cn(
                     "flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left text-sm font-medium transition",
                     permissionLevel === "read"
-                      ? "cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-950",
+                      ? "border-amber-200 bg-amber-50 text-amber-900"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-sky-200 hover:text-slate-950",
                   )}
                 >
-                  {action}
+                  {action.label}
                   <ArrowRight className="h-4 w-4 text-slate-400" />
-                </button>
+                </Link>
               ))}
             </div>
           </div>

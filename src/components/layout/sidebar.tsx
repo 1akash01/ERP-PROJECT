@@ -25,8 +25,8 @@ export function Sidebar({ role }: SidebarProps) {
     <aside className="hidden w-80 shrink-0 border-r border-white/60 p-6 backdrop-blur xl:block" style={sidebarBackground}>
       <div className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-[0_8px_32px_rgba(15,23,42,0.10)]">
         <div className="flex items-center gap-3">
-          <div className="flex h-14 w-[108px] shrink-0 items-center justify-center rounded-2xl border border-black/5 bg-[#050505] shadow-sm overflow-hidden">
-            <Image src="/srv-brand-dark.png" alt="SRV Electricals" width={90} height={34} className="h-auto w-[90px] object-contain" />
+          <div className="flex h-[72px] w-[126px] shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white px-2 shadow-sm overflow-hidden">
+            <Image src="/srv-logo.jpeg" alt="SRV Electricals" width={108} height={64} className="h-auto w-[108px] object-contain" />
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-red-600">SRV Electricals</p>
@@ -58,23 +58,29 @@ export function Sidebar({ role }: SidebarProps) {
               <Link
                 key={module.title}
                 href={href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group flex items-center gap-3 rounded-2xl px-4 py-3 transition",
+                  "group flex items-center gap-3 rounded-[1.35rem] border px-4 py-3 transition",
                   active
-                    ? "bg-slate-950 text-white shadow-[0_18px_35px_rgba(15,23,42,0.22)]"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-950",
+                    ? "border-sky-200 bg-[linear-gradient(135deg,rgba(255,255,255,0.96),rgba(224,242,254,0.96))] text-slate-950 shadow-[0_18px_35px_rgba(14,165,233,0.12)]"
+                    : "border-transparent text-slate-600 hover:border-slate-200 hover:bg-white hover:text-slate-950",
                 )}
               >
-                <span className={cn("flex h-10 w-10 items-center justify-center rounded-2xl", active ? "bg-white/12" : "bg-slate-100")}>
+                <span
+                  className={cn(
+                    "flex h-10 w-10 items-center justify-center rounded-2xl transition",
+                    active ? "bg-slate-950 text-white shadow-[0_12px_24px_rgba(15,23,42,0.18)]" : "bg-slate-100 text-slate-600 group-hover:bg-slate-950 group-hover:text-white",
+                  )}
+                >
                   <Icon className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold">{module.title}</span>
-                  <span className={cn("block truncate text-xs", active ? "text-slate-300" : "text-slate-400")}>
+                  <span className={cn("block truncate text-xs", active ? "text-slate-500" : "text-slate-400")}>
                     {module.title === "Home" ? companyProfile.environment : module.module}
                   </span>
                 </span>
-                <ChevronRight className={cn("h-4 w-4 transition", active ? "opacity-100" : "opacity-0 group-hover:opacity-100")} />
+                <ChevronRight className={cn("h-4 w-4 transition", active ? "text-sky-600 opacity-100" : "opacity-0 group-hover:opacity-100")} />
               </Link>
             );
           })}

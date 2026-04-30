@@ -47,8 +47,8 @@ export function LoginShell() {
       <section className="relative hidden overflow-hidden px-12 py-14 lg:flex lg:flex-col">
         <div className="absolute inset-0" style={glassOverlay} />
         <div className="relative z-10 flex items-center gap-4">
-          <div className="flex h-20 w-[250px] items-center justify-center rounded-[1.75rem] border border-white/10 bg-[#050505] px-4 py-3 shadow-[0_22px_60px_rgba(0,0,0,0.28)] overflow-hidden">
-            <Image src="/srv-brand-dark.png" alt="SRV Electricals" width={210} height={70} className="h-auto w-[210px] object-contain" priority />
+          <div className="flex h-24 w-[260px] items-center justify-center rounded-[1.75rem] border border-white/70 bg-white/92 px-4 py-3 shadow-[0_22px_60px_rgba(15,23,42,0.18)] overflow-hidden">
+            <Image src="/srv-logo.jpeg" alt="SRV Electricals" width={198} height={110} className="h-auto w-[198px] object-contain" priority />
           </div>
         </div>
 
@@ -72,10 +72,10 @@ export function LoginShell() {
         </div>
 
         <div className="relative z-10 mt-auto rounded-[2rem] border border-white/70 bg-white/90 p-7 shadow-[0_24px_80px_rgba(15,23,42,0.12)]">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="flex h-14 w-[128px] shrink-0 items-center justify-center rounded-xl border border-black/5 bg-[#050505] px-2 py-1.5 shadow-sm overflow-hidden">
-                <Image src="/srv-brand-dark.png" alt="SRV Electricals" width={112} height={38} className="h-auto w-[112px] object-contain" />
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+              <div className="flex h-[72px] w-[132px] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white px-2 py-1.5 shadow-sm overflow-hidden">
+                <Image src="/srv-logo.jpeg" alt="SRV Electricals" width={108} height={64} className="h-auto w-[108px] object-contain" />
               </div>
               <div>
                 <p className="text-xs uppercase tracking-[0.25em] text-slate-400">Available modules</p>
@@ -99,14 +99,14 @@ export function LoginShell() {
 
       <section className="flex items-center justify-center px-6 py-10 sm:px-10">
         <div className="w-full max-w-lg rounded-[2rem] border border-white/70 bg-white/78 p-6 shadow-[0_32px_80px_rgba(15,23,42,0.18)] backdrop-blur sm:p-8">
-          <div className="mb-6 rounded-[1.7rem] bg-[#050505] p-4 shadow-[0_20px_60px_rgba(0,0,0,0.28)]">
+          <div className="mb-6 rounded-[1.7rem] border border-slate-200 bg-white p-4 shadow-[0_20px_60px_rgba(15,23,42,0.12)]">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-white/50">Always Improving</p>
-                <p className="mt-1 text-sm text-white/72">Secure role entry for SRV ERP workspace</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-400">SRV Identity</p>
+                <p className="mt-1 text-sm text-slate-600">Secure role entry for SRV ERP workspace</p>
               </div>
-              <div className="flex h-16 w-[170px] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] px-3">
-                <Image src="/srv-brand-dark.png" alt="SRV Electricals" width={150} height={52} className="h-auto w-[150px] object-contain" />
+              <div className="flex h-[76px] w-[170px] items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white px-3">
+                <Image src="/srv-logo.jpeg" alt="SRV Electricals" width={132} height={74} className="h-auto w-[132px] object-contain" />
               </div>
             </div>
           </div>

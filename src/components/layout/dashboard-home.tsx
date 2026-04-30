@@ -1,4 +1,5 @@
-import { ArrowRight, CircleDot, Star } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CircleDot, Factory, ReceiptText, ShoppingCart, Star, Store, Truck } from "lucide-react";
 
 import { ModuleCard } from "@/components/layout/module-card";
 import { Topbar } from "@/components/layout/topbar";
@@ -17,6 +18,43 @@ export function DashboardHome({ role, deniedModuleSlug }: DashboardHomeProps) {
   const activityFeed = getActivityFeedForRole(role);
   const featuredModules = getAccessibleModules(role).filter((item) => item.title !== "Welcome Workspace");
   const deniedModuleLabel = deniedModuleSlug ? getDeniedModuleLabel(deniedModuleSlug) : null;
+  const coreOperations = [
+    {
+      title: "Purchase Orders",
+      subtitle: "Open buying pipeline and create vendor orders.",
+      href: "/workspace/buying/list/purchase-orders",
+      icon: ShoppingCart,
+      moduleSlug: "buying",
+    },
+    {
+      title: "Items Catalogue",
+      subtitle: "Manage inventory masters and stock-ready SKUs.",
+      href: "/workspace/stock/list/items-catalogue",
+      icon: Truck,
+      moduleSlug: "stock",
+    },
+    {
+      title: "Sales Orders",
+      subtitle: "Track selling commitments and delivery planning.",
+      href: "/workspace/selling/list/sales-orders",
+      icon: Store,
+      moduleSlug: "selling",
+    },
+    {
+      title: "Sales Invoice",
+      subtitle: "Move billing actions from draft to collection.",
+      href: "/workspace/invoicing/list/sales-invoice",
+      icon: ReceiptText,
+      moduleSlug: "invoicing",
+    },
+    {
+      title: "Work Orders",
+      subtitle: "Launch production execution from the home hub.",
+      href: "/workspace/manufacturing/list/work-orders",
+      icon: Factory,
+      moduleSlug: "manufacturing",
+    },
+  ].filter((item) => getModulePermissionLevel(role, item.moduleSlug) !== "none");
 
   return (
     <div className="space-y-6">
@@ -61,10 +99,17 @@ export function DashboardHome({ role, deniedModuleSlug }: DashboardHomeProps) {
             </div>
             <div className="mt-5 space-y-3">
               {quickLinks.map((link) => (
-                <div key={link} className="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
-                  {link}
-                  <ArrowRight className="h-4 w-4 text-slate-400" />
-                </div>
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="flex items-center justify-between rounded-2xl border border-transparent bg-slate-50 px-4 py-3 text-sm text-slate-600 transition hover:border-sky-200 hover:bg-white hover:text-slate-950"
+                >
+                  <div>
+                    <p className="font-semibold text-slate-900">{link.label}</p>
+                    <p className="mt-1 text-xs uppercase tracking-[0.16em] text-slate-400">{link.description}</p>
+                  </div>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-400" />
+                </Link>
               ))}
             </div>
           </div>
@@ -79,6 +124,58 @@ export function DashboardHome({ role, deniedModuleSlug }: DashboardHomeProps) {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
+        <div className="rounded-[2rem] border border-white/70 bg-white/85 p-6 shadow-[0_16px_60px_rgba(15,23,42,0.08)]">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-xs uppercase tracking-[0.22em] text-slate-400">Operational Launchpad</p>
+              <h3 className="mt-1 text-2xl font-semibold text-slate-950">Fast entry into the pages you asked to keep ready</h3>
+            </div>
+            <div className="rounded-full bg-slate-100 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+              {coreOperations.length} live flows
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {coreOperations.map((operation) => {
+              const Icon = operation.icon;
+
+              return (
+                <Link
+                  key={operation.title}
+                  href={operation.href}
+                  className="group rounded-[1.7rem] border border-slate-200 bg-[linear-gradient(135deg,rgba(255,255,255,0.96),rgba(241,245,249,0.96))] p-5 transition hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-[0_18px_45px_rgba(14,165,233,0.10)]"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-950 text-white shadow-[0_12px_24px_rgba(15,23,42,0.18)]">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5" />
+                  </div>
+                  <p className="mt-5 text-lg font-semibold text-slate-950">{operation.title}</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-500">{operation.subtitle}</p>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="rounded-[2rem] border border-white/70 bg-[linear-gradient(135deg,rgba(15,23,42,0.97),rgba(30,41,59,0.95))] p-6 text-white shadow-[0_24px_70px_rgba(15,23,42,0.22)]">
+          <p className="text-xs uppercase tracking-[0.22em] text-slate-400">Source Coverage</p>
+          <h3 className="mt-2 text-2xl font-semibold">Remote Frappe workspaces now mirrored in this shell</h3>
+          <p className="mt-3 text-sm leading-7 text-slate-300">
+            The linked source includes Buying, Selling, Stock, Manufacturing, Projects, Assets, Quality, Support, GST India, Integrations, Users, Website, Build, Home, and settings/report areas. This dashboard keeps those workspaces discoverable while the backend layer is still under construction.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {featuredModules.slice(0, 12).map((module) => (
+              <span key={module.title} className="rounded-full border border-white/10 bg-white/8 px-3 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-200">
+                {module.title}
+              </span>
+            ))}
           </div>
         </div>
       </section>

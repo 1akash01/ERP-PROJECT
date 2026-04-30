@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import { ArrowLeft, Save } from "lucide-react";
 
 import type { ModuleFormField } from "@/lib/erp-data";
@@ -16,6 +19,8 @@ export function EntityFormView({
   entityLabel,
   fields,
 }: EntityFormViewProps) {
+  const [saved, setSaved] = useState(false);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 rounded-[1.8rem] border border-white/70 bg-white/85 p-5 shadow-[0_16px_50px_rgba(15,23,42,0.08)] lg:flex-row lg:items-center lg:justify-between">
@@ -34,12 +39,25 @@ export function EntityFormView({
             <ArrowLeft className="h-4 w-4" />
             Back to List
           </Link>
-          <button type="button" className="inline-flex items-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white">
+          <button
+            type="button"
+            onClick={() => {
+              setSaved(true);
+              setTimeout(() => setSaved(false), 2200);
+            }}
+            className="inline-flex items-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#0f172a,#0369a1)] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_rgba(3,105,161,0.22)]"
+          >
             <Save className="h-4 w-4" />
-            Save Draft
+            {saved ? "Draft Saved" : "Save Draft"}
           </button>
         </div>
       </div>
+
+      {saved ? (
+        <div className="rounded-[1.6rem] border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm font-semibold text-emerald-900 shadow-[0_14px_34px_rgba(16,185,129,0.08)]">
+          Draft snapshot created successfully. This form shell is now ready for backend submission wiring.
+        </div>
+      ) : null}
 
       <div className="grid gap-6 xl:grid-cols-[1fr_0.42fr]">
         <div className="rounded-[1.8rem] border border-white/70 bg-white/85 p-6 shadow-[0_16px_50px_rgba(15,23,42,0.08)]">
@@ -73,21 +91,23 @@ export function EntityFormView({
 
         <div className="space-y-6">
           <div className="rounded-[1.8rem] border border-white/70 bg-white/85 p-5 shadow-[0_16px_50px_rgba(15,23,42,0.08)]">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">Validation</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">Field Checklist</p>
             <div className="mt-4 space-y-3 text-sm text-slate-600">
-              <p className="rounded-2xl bg-slate-50 px-4 py-3">Mandatory title, owner, and status checks.</p>
-              <p className="rounded-2xl bg-slate-50 px-4 py-3">Date and amount constraints before submit.</p>
-              <p className="rounded-2xl bg-slate-50 px-4 py-3">Ready for future API and schema binding.</p>
+              {fields.slice(0, 4).map((field) => (
+                <p key={field.name} className="rounded-2xl bg-slate-50 px-4 py-3">
+                  {field.label} ready for validation and ERP schema mapping.
+                </p>
+              ))}
             </div>
           </div>
 
-          <div className="rounded-[1.8rem] border border-white/70 bg-slate-950 p-5 text-white shadow-[0_20px_60px_rgba(15,23,42,0.24)]">
+          <div className="rounded-[1.8rem] border border-white/70 bg-[linear-gradient(135deg,#0f172a,#1e3a8a)] p-5 text-white shadow-[0_20px_60px_rgba(15,23,42,0.24)]">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">Workflow</p>
             <div className="mt-4 space-y-3 text-sm leading-7 text-slate-300">
-              <p>Draft</p>
-              <p>Review</p>
-              <p>Approval</p>
-              <p>Submitted state</p>
+              <p>Draft capture with validation-ready inputs.</p>
+              <p>Review stage for internal approvals and financial checks.</p>
+              <p>Approval path for role-based submission control.</p>
+              <p>Submitted state reserved for backend transaction sync.</p>
             </div>
           </div>
         </div>

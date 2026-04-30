@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import { ArrowLeft, Clock3, FilePenLine, MessageSquareText } from "lucide-react";
 
 type RecordDetailViewProps = {
@@ -20,6 +23,8 @@ type RecordDetailViewProps = {
 };
 
 export function RecordDetailView({ moduleSlug, entitySlug, canManage, record }: RecordDetailViewProps) {
+  const [showActionPlan, setShowActionPlan] = useState(false);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 rounded-[1.8rem] border border-white/70 bg-white/85 p-5 shadow-[0_16px_50px_rgba(15,23,42,0.08)] lg:flex-row lg:items-center lg:justify-between">
@@ -37,9 +42,13 @@ export function RecordDetailView({ moduleSlug, entitySlug, canManage, record }: 
             Back to List
           </Link>
           {canManage ? (
-            <button type="button" className="inline-flex items-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white">
+            <button
+              type="button"
+              onClick={() => setShowActionPlan((value) => !value)}
+              className="inline-flex items-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#0f172a,#0369a1)] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_rgba(3,105,161,0.22)]"
+            >
               <FilePenLine className="h-4 w-4" />
-              Edit Record
+              {showActionPlan ? "Hide Action Plan" : "Open Action Plan"}
             </button>
           ) : (
             <div className="inline-flex items-center rounded-2xl bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">
@@ -48,6 +57,18 @@ export function RecordDetailView({ moduleSlug, entitySlug, canManage, record }: 
           )}
         </div>
       </div>
+
+      {showActionPlan ? (
+        <div className="rounded-[1.8rem] border border-sky-100 bg-sky-50/80 p-5 shadow-[0_16px_50px_rgba(14,165,233,0.08)]">
+          <div className="grid gap-3 md:grid-cols-3">
+            {["Assign reviewer", "Prepare comments", "Queue approval"].map((item) => (
+              <div key={item} className="rounded-2xl bg-white px-4 py-4 text-sm font-semibold text-slate-900 shadow-sm">
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       <div className="grid gap-6 xl:grid-cols-[1fr_0.42fr]">
         <div className="space-y-6">
@@ -91,7 +112,7 @@ export function RecordDetailView({ moduleSlug, entitySlug, canManage, record }: 
             </div>
           </div>
 
-          <div className="rounded-[1.8rem] border border-white/70 bg-slate-950 p-5 text-white shadow-[0_20px_60px_rgba(15,23,42,0.24)]">
+          <div className="rounded-[1.8rem] border border-white/70 bg-[linear-gradient(135deg,#0f172a,#1e3a8a)] p-5 text-white shadow-[0_20px_60px_rgba(15,23,42,0.24)]">
             <div className="flex items-center gap-3">
               <MessageSquareText className="h-4 w-4 text-slate-300" />
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">Notes</p>
