@@ -60,16 +60,24 @@ export function Sidebar({ role }: SidebarProps) {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group flex items-center gap-3 rounded-[1.35rem] border px-4 py-3 transition",
+                  "group relative flex items-center gap-3 overflow-hidden rounded-[1.35rem] border px-4 py-3 transition duration-200",
                   active
-                    ? "border-sky-200 bg-[linear-gradient(135deg,rgba(255,255,255,0.96),rgba(224,242,254,0.96))] text-slate-950 shadow-[0_18px_35px_rgba(14,165,233,0.12)]"
-                    : "border-transparent text-slate-600 hover:border-slate-200 hover:bg-white hover:text-slate-950",
+                    ? "border-red-100 bg-[linear-gradient(135deg,#ffffff,#fff4f2)] text-slate-950 shadow-[0_18px_35px_rgba(239,68,68,0.10)]"
+                    : "border-transparent text-slate-600 hover:border-red-100 hover:bg-[linear-gradient(135deg,#ffffff,#fff7f4)] hover:text-slate-950 hover:shadow-[0_14px_28px_rgba(239,68,68,0.08)]",
                 )}
               >
                 <span
                   className={cn(
+                    "absolute inset-y-2 left-2 w-1 rounded-full transition",
+                    active ? "bg-gradient-to-b from-red-500 to-orange-400 opacity-100" : "bg-gradient-to-b from-red-500 to-orange-400 opacity-0 group-hover:opacity-100",
+                  )}
+                />
+                <span
+                  className={cn(
                     "flex h-10 w-10 items-center justify-center rounded-2xl transition",
-                    active ? "bg-slate-950 text-white shadow-[0_12px_24px_rgba(15,23,42,0.18)]" : "bg-slate-100 text-slate-600 group-hover:bg-slate-950 group-hover:text-white",
+                    active
+                      ? "bg-[linear-gradient(135deg,#ef4444,#f97316)] text-white shadow-[0_12px_24px_rgba(239,68,68,0.20)]"
+                      : "bg-slate-100 text-slate-600 group-hover:bg-[linear-gradient(135deg,#ef4444,#f97316)] group-hover:text-white",
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -80,7 +88,7 @@ export function Sidebar({ role }: SidebarProps) {
                     {module.title === "Home" ? companyProfile.environment : module.module}
                   </span>
                 </span>
-                <ChevronRight className={cn("h-4 w-4 transition", active ? "text-sky-600 opacity-100" : "opacity-0 group-hover:opacity-100")} />
+                <ChevronRight className={cn("h-4 w-4 transition", active ? "text-red-500 opacity-100" : "opacity-0 group-hover:translate-x-0.5 group-hover:opacity-100")} />
               </Link>
             );
           })}

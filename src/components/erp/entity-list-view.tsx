@@ -63,9 +63,7 @@ export function EntityListView({
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">List Workspace</p>
           <h2 className="mt-2 text-3xl font-semibold text-slate-950">{entityLabel}</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-500">
-            ERP-style list surface with search, filters, exports, and row-level navigation.
-          </p>
+          <p className="mt-2 text-sm leading-6 text-slate-500">Records, filters, and exports in one view.</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <label className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-600">
@@ -96,7 +94,7 @@ export function EntityListView({
           {canManage ? (
             <Link
               href={`/workspace/${moduleSlug}/new/${entitySlug}`}
-              className="inline-flex items-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#0f172a,#0369a1)] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_rgba(3,105,161,0.22)]"
+              className="inline-flex items-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#0f172a,#334155)] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_rgba(15,23,42,0.16)]"
             >
               <Plus className="h-4 w-4" />
               New {entityLabel}
@@ -113,17 +111,17 @@ export function EntityListView({
         <div className="rounded-[1.6rem] border border-white/70 bg-white/85 p-5 shadow-[0_16px_50px_rgba(15,23,42,0.08)]">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Visible Rows</p>
           <p className="mt-3 text-3xl font-semibold text-slate-950">{filteredRows.length}</p>
-          <p className="mt-2 text-sm text-slate-500">Live records after search and status filters.</p>
+          <p className="mt-2 text-sm text-slate-500">After search and filters.</p>
         </div>
         <div className="rounded-[1.6rem] border border-white/70 bg-white/85 p-5 shadow-[0_16px_50px_rgba(15,23,42,0.08)]">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Current Scope</p>
           <p className="mt-3 text-xl font-semibold text-slate-950">{selectedStatus}</p>
-          <p className="mt-2 text-sm text-slate-500">Use filters to focus on draft, submitted, and exception buckets.</p>
+          <p className="mt-2 text-sm text-slate-500">Current list scope.</p>
         </div>
         <div className="rounded-[1.6rem] border border-white/70 bg-white/85 p-5 shadow-[0_16px_50px_rgba(15,23,42,0.08)]">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Export Surface</p>
           <p className="mt-3 text-xl font-semibold text-slate-950">CSV, PDF, review pack</p>
-          <p className="mt-2 text-sm text-slate-500">The export panel now shows concrete output options instead of an empty action.</p>
+          <p className="mt-2 text-sm text-slate-500">Ready export options.</p>
         </div>
       </div>
 

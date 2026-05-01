@@ -26,20 +26,17 @@ export function SettingsCenter({ role }: SettingsCenterProps) {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-[2rem] border border-white/70 bg-[linear-gradient(135deg,rgba(15,23,42,0.98),rgba(30,41,59,0.95))] p-6 text-white shadow-[0_26px_80px_rgba(15,23,42,0.22)]">
+      <section className="rounded-[2rem] border border-white/70 bg-[linear-gradient(135deg,#fff8f5,#eef6ff)] p-6 text-slate-950 shadow-[0_26px_80px_rgba(15,23,42,0.10)]">
         <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Settings Center</p>
-        <h2 className="mt-3 text-4xl font-semibold">Operational settings, role coverage, and readiness</h2>
-        <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-300">
-          This page turns the topbar settings icon into a working destination. It traces the current role, available system workspaces, and the controls that still need backend wiring.
-        </p>
+        <h2 className="mt-3 text-4xl font-semibold">Access, controls, and system surfaces.</h2>
         <div className="mt-6 flex flex-wrap gap-3">
-          <span className="rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white">
+          <span className="rounded-full bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-600 shadow-sm">
             {getRoleDisplayName(role)}
           </span>
-          <span className="rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white">
+          <span className="rounded-full bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-600 shadow-sm">
             {accessibleModules.length} visible modules
           </span>
-          <span className="rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white">
+          <span className="rounded-full bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-600 shadow-sm">
             {systemModules.length} system surfaces
           </span>
         </div>
@@ -56,7 +53,7 @@ export function SettingsCenter({ role }: SettingsCenterProps) {
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold transition ${
-                  activeTab === tab.id ? "bg-slate-950 text-white" : "bg-slate-50 text-slate-600 hover:text-slate-950"
+                  activeTab === tab.id ? "bg-[linear-gradient(135deg,#0f172a,#334155)] text-white shadow-[0_12px_24px_rgba(15,23,42,0.10)]" : "bg-slate-50 text-slate-600 hover:text-slate-950"
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -96,22 +93,22 @@ export function SettingsCenter({ role }: SettingsCenterProps) {
             <div className="rounded-[1.8rem] border border-white/70 bg-white/85 p-6 shadow-[0_16px_50px_rgba(15,23,42,0.08)]">
               <div className="flex items-center gap-3">
                 <Users className="h-5 w-5 text-sky-500" />
-                <h3 className="text-xl font-semibold text-slate-950">User and role checkpoints</h3>
+                <h3 className="text-xl font-semibold text-slate-950">Checkpoints</h3>
               </div>
               <div className="mt-5 space-y-3 text-sm text-slate-600">
-                <div className="rounded-2xl bg-slate-50 px-4 py-4">Role-aware workspace visibility is now enforced at route level.</div>
-                <div className="rounded-2xl bg-slate-50 px-4 py-4">Read-only modules stay navigable without exposing creation routes.</div>
-                <div className="rounded-2xl bg-slate-50 px-4 py-4">Topbar settings now opens a real dashboard instead of an empty icon.</div>
+                <div className="rounded-2xl bg-slate-50 px-4 py-4">Role-aware visibility</div>
+                <div className="rounded-2xl bg-slate-50 px-4 py-4">Read-only safety</div>
+                <div className="rounded-2xl bg-slate-50 px-4 py-4">Working settings access</div>
               </div>
             </div>
-            <div className="rounded-[1.8rem] border border-white/70 bg-[linear-gradient(135deg,#0f172a,#1e3a8a)] p-6 text-white shadow-[0_20px_60px_rgba(15,23,42,0.24)]">
+            <div className="rounded-[1.8rem] border border-white/70 bg-[linear-gradient(135deg,#0f172a,#334155)] p-6 text-white shadow-[0_20px_60px_rgba(15,23,42,0.18)]">
               <div className="flex items-center gap-3">
                 <KeyRound className="h-5 w-5 text-slate-200" />
-                <h3 className="text-xl font-semibold">Backend-ready access notes</h3>
+                <h3 className="text-xl font-semibold">Access notes</h3>
               </div>
               <div className="mt-5 space-y-3 text-sm leading-7 text-slate-300">
-                <p>Session cookie role guards are already applied on view and manage routes.</p>
-                <p>Admin and supervisor experiences now have clearer entry points into the pages they can actually use.</p>
+                <p>Session role guards are active.</p>
+                <p>Visible pages follow role scope.</p>
               </div>
             </div>
           </div>
@@ -146,9 +143,9 @@ export function SettingsCenter({ role }: SettingsCenterProps) {
       {activeTab === "alerts" ? (
         <section className="grid gap-6 lg:grid-cols-3">
           {[
-            "Search, filter, export, and action buttons now reveal visible state instead of feeling empty.",
-            "Home quick actions now link into real pages such as sales invoice, purchase order, stock, finance, and quality flows.",
-            "List, form, detail, and report pages now carry richer contextual panels for backend integration later.",
+            "Search, filter, export, and action panels are visible.",
+            "Home quick actions open mapped pages.",
+            "List, form, detail, and report screens stay aligned.",
           ].map((item) => (
             <div key={item} className="rounded-[1.8rem] border border-white/70 bg-white/90 p-6 text-sm leading-7 text-slate-600 shadow-[0_16px_50px_rgba(15,23,42,0.08)]">
               {item}

@@ -27,9 +27,7 @@ export function EntityFormView({
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">Create Flow</p>
           <h2 className="mt-2 text-3xl font-semibold text-slate-950">New {entityLabel}</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-500">
-            Modern ERP form layout for creating and validating records before submission.
-          </p>
+          <p className="mt-2 text-sm leading-6 text-slate-500">Structured entry form.</p>
         </div>
         <div className="flex gap-3">
           <Link
@@ -45,7 +43,7 @@ export function EntityFormView({
               setSaved(true);
               setTimeout(() => setSaved(false), 2200);
             }}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#0f172a,#0369a1)] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_rgba(3,105,161,0.22)]"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#ef4444,#f97316)] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_rgba(239,68,68,0.18)]"
           >
             <Save className="h-4 w-4" />
             {saved ? "Draft Saved" : "Save Draft"}
@@ -53,11 +51,7 @@ export function EntityFormView({
         </div>
       </div>
 
-      {saved ? (
-        <div className="rounded-[1.6rem] border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm font-semibold text-emerald-900 shadow-[0_14px_34px_rgba(16,185,129,0.08)]">
-          Draft snapshot created successfully. This form shell is now ready for backend submission wiring.
-        </div>
-      ) : null}
+      {saved ? <div className="rounded-[1.6rem] border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm font-semibold text-emerald-900 shadow-[0_14px_34px_rgba(16,185,129,0.08)]">Draft saved.</div> : null}
 
       <div className="grid gap-6 xl:grid-cols-[1fr_0.42fr]">
         <div className="rounded-[1.8rem] border border-white/70 bg-white/85 p-6 shadow-[0_16px_50px_rgba(15,23,42,0.08)]">
@@ -95,19 +89,19 @@ export function EntityFormView({
             <div className="mt-4 space-y-3 text-sm text-slate-600">
               {fields.slice(0, 4).map((field) => (
                 <p key={field.name} className="rounded-2xl bg-slate-50 px-4 py-3">
-                  {field.label} ready for validation and ERP schema mapping.
+                  {field.label}
                 </p>
               ))}
             </div>
           </div>
 
-          <div className="rounded-[1.8rem] border border-white/70 bg-[linear-gradient(135deg,#0f172a,#1e3a8a)] p-5 text-white shadow-[0_20px_60px_rgba(15,23,42,0.24)]">
+          <div className="rounded-[1.8rem] border border-white/70 bg-[linear-gradient(135deg,#0f172a,#334155)] p-5 text-white shadow-[0_20px_60px_rgba(15,23,42,0.18)]">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">Workflow</p>
             <div className="mt-4 space-y-3 text-sm leading-7 text-slate-300">
-              <p>Draft capture with validation-ready inputs.</p>
-              <p>Review stage for internal approvals and financial checks.</p>
-              <p>Approval path for role-based submission control.</p>
-              <p>Submitted state reserved for backend transaction sync.</p>
+              <p>Draft</p>
+              <p>Review</p>
+              <p>Approval</p>
+              <p>Submitted</p>
             </div>
           </div>
         </div>

@@ -101,7 +101,7 @@ export function WorkspaceDetail({ slug, role }: WorkspaceDetailProps) {
         <div className="rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_16px_60px_rgba(15,23,42,0.08)]">
           <div className="flex items-center gap-2 text-slate-950">
             <TrendingUp className="h-4 w-4 text-emerald-500" />
-            <h3 className="text-lg font-semibold">Available Features</h3>
+            <h3 className="text-lg font-semibold">Features</h3>
           </div>
           <div className="mt-5 space-y-3">
             {workspace.features.map((feature) => (
@@ -123,11 +123,11 @@ export function WorkspaceDetail({ slug, role }: WorkspaceDetailProps) {
                     "flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left text-sm font-medium transition",
                     permissionLevel === "read"
                       ? "border-amber-200 bg-amber-50 text-amber-900"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-sky-200 hover:text-slate-950",
+                      : "border-red-100 bg-[linear-gradient(135deg,#ef4444,#f97316)] text-white shadow-[0_14px_28px_rgba(239,68,68,0.16)] hover:brightness-105",
                   )}
                 >
                   {action.label}
-                  <ArrowRight className="h-4 w-4 text-slate-400" />
+                  <ArrowRight className={cn("h-4 w-4", permissionLevel === "read" ? "text-amber-700" : "text-white")} />
                 </Link>
               ))}
             </div>
@@ -135,41 +135,11 @@ export function WorkspaceDetail({ slug, role }: WorkspaceDetailProps) {
         </div>
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_16px_60px_rgba(15,23,42,0.08)]">
-          <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Workflow Coverage</p>
-          <h3 className="mt-2 text-2xl font-semibold text-slate-950">Frontend sections prepared for this workspace</h3>
-          <div className="mt-6 grid gap-3">
-            {[
-              "Overview dashboard and metric cards",
-              "Primary action stack",
-              "Module-specific feature surface",
-              "Searchable work area shell",
-              "Future API table, form, and report slots",
-            ].map((item) => (
-              <div key={item} className="rounded-2xl bg-slate-50 px-4 py-4 text-sm leading-6 text-slate-600">
-                {item}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="rounded-[2rem] border border-white/70 bg-slate-950 p-6 text-white shadow-[0_24px_80px_rgba(15,23,42,0.26)]">
-          <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Scalable Build Notes</p>
-          <h3 className="mt-2 text-2xl font-semibold">Structured for future MV-scale expansion</h3>
-          <div className="mt-6 space-y-4 text-sm leading-7 text-slate-300">
-            <p>Dedicated data layer for modules, metadata, features, and metric presets.</p>
-            <p>Separate dashboard components for auth, sidebar, topbar, cards, and workspace views.</p>
-            <p>App Router route groups make it straightforward to add API-backed tables, forms, filters, and reports per module without reworking the shell.</p>
-          </div>
-        </div>
-      </section>
-
       <section className="rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_16px_60px_rgba(15,23,42,0.08)]">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Resolved Workspace Blueprint</p>
-            <h3 className="mt-2 text-2xl font-semibold text-slate-950">Same functional groups traced from the source ERP</h3>
+            <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Workspace Blueprint</p>
+            <h3 className="mt-2 text-2xl font-semibold text-slate-950">Source-mapped sections</h3>
           </div>
           <div className="rounded-full bg-slate-950 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">
             {workspace.blocks.length} blocks
@@ -290,9 +260,6 @@ export function WorkspaceDetail({ slug, role }: WorkspaceDetailProps) {
         <div className="rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_16px_60px_rgba(15,23,42,0.08)]">
           <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Command Modules</p>
           <h3 className="mt-2 text-2xl font-semibold text-slate-950">Operational entities</h3>
-          <p className="mt-2 text-sm leading-6 text-slate-500">
-            Shortcuts and cards from the source workspace are now expanded into navigable list, create, and record-detail screens.
-          </p>
           <div className="mt-6">
             {entities.length ? (
               <EntityGrid moduleSlug={slug} entities={entities} />
@@ -307,9 +274,6 @@ export function WorkspaceDetail({ slug, role }: WorkspaceDetailProps) {
         <div className="rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_16px_60px_rgba(15,23,42,0.08)]">
           <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Analytics Surface</p>
           <h3 className="mt-2 text-2xl font-semibold text-slate-950">Reports and metrics</h3>
-          <p className="mt-2 text-sm leading-6 text-slate-500">
-            Charts and number cards traced from the original ERP now have dedicated report-style drill-down screens.
-          </p>
           <div className="mt-6">
             {reports.length ? (
               <ReportGrid moduleSlug={slug} reports={reports} />

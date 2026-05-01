@@ -31,7 +31,7 @@ export function RecordDetailView({ moduleSlug, entitySlug, canManage, record }: 
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">Record View</p>
           <h2 className="mt-2 text-3xl font-semibold text-slate-950">{record.title}</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-500">ERP-style detail surface with audit trail, actions, notes, and status insights.</p>
+          <p className="mt-2 text-sm leading-6 text-slate-500">Detail summary and activity.</p>
         </div>
         <div className="flex gap-3">
           <Link
@@ -45,7 +45,7 @@ export function RecordDetailView({ moduleSlug, entitySlug, canManage, record }: 
             <button
               type="button"
               onClick={() => setShowActionPlan((value) => !value)}
-              className="inline-flex items-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#0f172a,#0369a1)] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_rgba(3,105,161,0.22)]"
+              className="inline-flex items-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#ef4444,#f97316)] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_rgba(239,68,68,0.18)]"
             >
               <FilePenLine className="h-4 w-4" />
               {showActionPlan ? "Hide Action Plan" : "Open Action Plan"}
@@ -112,14 +112,15 @@ export function RecordDetailView({ moduleSlug, entitySlug, canManage, record }: 
             </div>
           </div>
 
-          <div className="rounded-[1.8rem] border border-white/70 bg-[linear-gradient(135deg,#0f172a,#1e3a8a)] p-5 text-white shadow-[0_20px_60px_rgba(15,23,42,0.24)]">
+          <div className="rounded-[1.8rem] border border-white/70 bg-[linear-gradient(135deg,#0f172a,#334155)] p-5 text-white shadow-[0_20px_60px_rgba(15,23,42,0.18)]">
             <div className="flex items-center gap-3">
               <MessageSquareText className="h-4 w-4 text-slate-300" />
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">Notes</p>
             </div>
             <div className="mt-4 space-y-3 text-sm leading-7 text-slate-300">
-              <p>This record panel is ready for comments, attachments, and approval history.</p>
-              <p>Backend integration can map exact Frappe fields and child tables here later.</p>
+              <p>Comments</p>
+              <p>Attachments</p>
+              <p>Approval history</p>
             </div>
           </div>
         </div>

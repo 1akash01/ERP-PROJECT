@@ -21,7 +21,7 @@ export function ReportView({ moduleTitle, report }: ReportViewProps) {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">Analytics Workspace</p>
           <h2 className="mt-2 text-3xl font-semibold text-slate-950">{report.title}</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-500">{moduleTitle} report sourced from traced workspace analytics configuration.</p>
+          <p className="mt-2 text-sm leading-6 text-slate-500">{moduleTitle} report view.</p>
         </div>
         <div className="flex gap-3">
           <button
@@ -35,7 +35,7 @@ export function ReportView({ moduleTitle, report }: ReportViewProps) {
           <button
             type="button"
             onClick={() => setShowExport((value) => !value)}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#0f172a,#0369a1)] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_rgba(3,105,161,0.22)]"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#ef4444,#f97316)] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_rgba(239,68,68,0.18)]"
           >
             <Download className="h-4 w-4" />
             {showExport ? "Hide Export" : "Export"}
@@ -104,12 +104,12 @@ export function ReportView({ moduleTitle, report }: ReportViewProps) {
               <p className="rounded-2xl bg-slate-50 px-4 py-3">Chart source: {report.source}</p>
             </div>
           </div>
-          <div className="rounded-[1.8rem] border border-white/70 bg-[linear-gradient(135deg,#0f172a,#1e3a8a)] p-5 text-white shadow-[0_20px_60px_rgba(15,23,42,0.24)]">
+          <div className="rounded-[1.8rem] border border-white/70 bg-[linear-gradient(135deg,#0f172a,#334155)] p-5 text-white shadow-[0_20px_60px_rgba(15,23,42,0.18)]">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">Insights</p>
             <div className="mt-4 space-y-3 text-sm leading-7 text-slate-300">
-              <p>Trend direction remains positive in the latest period.</p>
-              <p>Anomaly thresholds can be overlaid in a later backend integration pass.</p>
-              <p>This layout is prepared for live chart data, filters, and exports.</p>
+              <p>Trend overview</p>
+              <p>Variance watch</p>
+              <p>Export ready</p>
             </div>
           </div>
         </div>
